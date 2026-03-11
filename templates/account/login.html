@@ -1,0 +1,1 @@
+{% extends 'default.html' %}{% block content %}<h2>Вход</h2><form method="POST" action="{% url 'account_login' %}">{% csrf_token %} {{ form.as_p }} <button type="submit">Войти</button></form><p>Или <a href="{% url 'account_signup' %}">зарегистрируйтесь</a>.</p><hr><h3><a href="/accounts/yandex/login/">Войти через Яндекс</a></h3>{% endblock %}

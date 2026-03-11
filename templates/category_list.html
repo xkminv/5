@@ -1,0 +1,21 @@
+{% extends 'default.html' %}
+{% load custom_filters %}
+{% block content %}
+    <h1>Статьи в категории: {{ category.name }}</h1>
+    {% if user.is_authenticated %}
+        {% if is_not_subscriber %}
+            <form action="{% url 'subscribe' category.id %}" method="post">
+                {% csrf_token %}<button type="submit" style="background-color: orange; padding: 10px;">Подписаться на новые статьи!</button>
+            </form>
+        {% else %}
+            <p style="color: green;">✅ Вы подписаны на эту категорию.</p>
+        {% endif %}
+    {% else %}
+        <p><i>Войдите в систему, чтобы подписаться на категорию.</i></p>
+    {% endif %}
+    <hr>
+    {% for p in category_posts %}
+      <div><h3><a href="{% url 'post_detail' p.id %}">{{ p.title|censor }}</a></h3><p>{{ p.created_at|date:"d.m.Y" }}</p><p>{{ p.text|slice:":20"|censor }}...</p></div><hr>
+    {% empty %} <p>В этой категории пока нет статей.</p> {% endfor %}
+    <br><a href="{% url 'post_list' %}">Назад ко всем новостям</a>
+{% endblock %}

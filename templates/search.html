@@ -1,0 +1,1 @@
+{% extends 'default.html' %}{% block content %}<h1>Поиск</h1><form method='get'>{{ filterset.form.as_p }}<input type='submit' value='Найти'></form><hr>{% for p in posts %}<h3>{{ p.title }}</h3>{% empty %}<p>Ничего не найдено</p>{% endfor %}{% endblock %}

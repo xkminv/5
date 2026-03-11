@@ -1,0 +1,20 @@
+{% extends 'default.html' %}
+{% load custom_filters %}
+{% block content %}
+<h1>Новости</h1>
+<div style="background-color: #eef; padding: 10px;">
+    <b>Категории:</b> 
+    {% for cat in categories %} <a href="{% url 'category_list' cat.id %}">{{ cat.name }}</a> | {% endfor %}
+</div><br>
+
+<p><a href="{% url 'post_search' %}">Поиск</a></p>
+{% if is_author %} <p><a href="{% url 'news_create' %}">Создать новость</a> | <a href="{% url 'article_create' %}">Создать статью</a></p>
+{% else %} <p><i>Станьте автором в Профиле, чтобы писать статьи.</i></p> {% endif %}
+<hr>
+{% for p in posts %}
+  <div><h3>{{ p.title|censor }}</h3>
+  <p>Категории: {% for cat in p.categories.all %} {{ cat.name }} {% endfor %}</p>
+  <p>{{ p.created_at|date:"d.m.Y" }} | Автор: {{ p.author.user.username }}</p>
+  {% if is_author %} <a href="{% url 'post_edit' p.id %}">Ред.</a> | <a href="{% url 'post_delete' p.id %}">Удалить</a> {% endif %}</div><hr>
+{% empty %} <p>Постов нет</p> {% endfor %}
+{% endblock %}

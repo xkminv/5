@@ -1,0 +1,1 @@
+{% extends 'default.html' %}{% load custom_filters %}{% block content %}<h1>{{ post.title|censor }}</h1><p>{{ post.text|censor }}</p>{% endblock %}
